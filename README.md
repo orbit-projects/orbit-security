@@ -34,7 +34,7 @@ Use an upstream or separately installable distributed control when deployment-wi
 required. Authentication and authorization live in `orbit-auth`; provider integrations use the
 `orbit-auth-*` package family.
 
-This package is in alpha and is not a production certification.
+This package supports Python 3.11 through 3.14. It is in alpha and is not a production certification.
 
 ## Documentation and development
 

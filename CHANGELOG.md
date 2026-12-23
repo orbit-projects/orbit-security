@@ -10,3 +10,4 @@ change before a stable release.
 - Set pytest-asyncio's fixture loop scope explicitly to avoid relying on a changing default.
 - Keep bounded in-process HTTP rate limiting as the initial cross-cutting security control.
 - Move authentication and authorization capabilities to the new `orbit-auth` package.
+- Document the supported Python 3.11–3.14 range.
