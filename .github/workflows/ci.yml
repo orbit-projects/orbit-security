@@ -49,5 +49,10 @@ jobs:
         working-directory: orbit_security
       - run: mypy
         working-directory: orbit_security
+      - name: Audit dependencies
+        run: |
+          python -m pip install --upgrade 'setuptools>=84.1.0'
+          python -m pip_audit --skip-editable --progress-spinner off
+        working-directory: orbit_security
       - run: python -m build
         working-directory: orbit_security
