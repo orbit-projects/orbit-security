@@ -35,3 +35,31 @@ eviction, rejected-request short-circuiting, response header behavior, and cance
 change affects those paths. Document whether a control is process-local or distributed. New
 identity or authorization behavior belongs in the corresponding capability package, not in this
 rate-limiter module.
+
+## Release readiness
+
+The package manifest is currently `0.1.0a1`, and the upstream repository has no Git tag. Its CI
+checks the Python 3.11–3.14 matrix, dependency audit, and built wheel/source distribution, but it has
+no package-publishing workflow. CI build success does not establish installation from built
+artifacts or provenance for a release.
+
+Before a release:
+
+- Update the package version and replace the `Unreleased` changelog heading with a dated entry.
+  Review the CPython range, Core and testing-tool dependency bounds, license metadata, and packaged
+  README.
+- Require hosted CI, including the dependency audit and wheel/source builds, on the exact release
+  commit.
+- Install and exercise the wheel and source distribution in clean environments against the
+  supported Core version. Inspect archive contents and metadata, including `Requires-Python` and
+  dependency bounds.
+- Review the bounded in-process limiter's key trust assumptions, process-local scope, eviction,
+  proxy configuration dependency, concurrency behavior, and denied-response headers. Keep claims
+  about shared or distributed quotas outside this package unless a separately validated adapter is
+  added.
+- Add and review a protected publishing workflow with artifact provenance and short-lived
+  credentials, such as trusted publishing with OIDC where the registry supports it. Verify registry
+  ownership and release permissions before enabling publication.
+
+Do not publish from a local checkout or describe a release as production-ready without evidence for
+these gates and the deployment boundaries in the README and operations guide.
