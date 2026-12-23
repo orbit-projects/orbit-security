@@ -74,8 +74,9 @@ async def test_rate_limit_middleware_preserves_falsey_callable_key() -> None:
 @pytest.mark.asyncio
 @pytest.mark.parametrize(("limit", "period", "expected"), [(2, 1, "1"), (1, 1.0001, "2")])
 async def test_retry_after_rounds_fractional_wait_up_to_a_whole_second(
-    limit: int, period: float, expected: str
+    limit: int, period: float, expected: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    monkeypatch.setattr("orbit_security.ratelimit.monotonic", lambda: 0.0)
     middleware = RateLimitMiddleware(limit, period, key=lambda request: "client")
 
     async def next_handler(request: Request) -> Response:

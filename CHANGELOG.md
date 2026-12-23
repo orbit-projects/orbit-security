@@ -5,5 +5,8 @@ change before a stable release.
 
 ## Unreleased
 
+- Freeze the monotonic clock in fractional `Retry-After` rounding coverage so the expected header
+  does not depend on interpreter and runner speed.
+- Set pytest-asyncio's fixture loop scope explicitly to avoid relying on a changing default.
 - Keep bounded in-process HTTP rate limiting as the initial cross-cutting security control.
 - Move authentication and authorization capabilities to the new `orbit-auth` package.
