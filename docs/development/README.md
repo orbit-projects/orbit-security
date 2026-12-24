@@ -40,8 +40,9 @@ rate-limiter module.
 
 The package manifest is currently `0.1.0a1`, and the upstream repository has no Git tag. Its CI
 checks the Python 3.11–3.14 matrix, dependency audit, and built wheel/source distribution, but it has
-no package-publishing workflow. CI build success does not establish installation from built
-artifacts or provenance for a release.
+no package-publishing workflow. CI installs both built archives into isolated targets and imports
+the package outside the checkout on each supported Python version. CI build and installation checks
+do not establish provenance for a release.
 
 Before a release:
 
