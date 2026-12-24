@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "orbit-security"
+name = "orbit-projects-security"
 version = "0.1.0a1"
 description = "Cross-cutting security controls for Orbit applications."
 readme = "README.md"

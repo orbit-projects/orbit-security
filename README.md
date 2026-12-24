@@ -4,9 +4,15 @@
 authentication. Its initial capability is an opt-in, bounded, in-process HTTP rate limiter for
 Orbit's ASGI application.
 
+This alpha is not published yet. From the Orbit workspace root, install the actual sibling
+checkouts for local development:
+
 ```bash
-python -m pip install orbit-core orbit-security
+python -m pip install -e ./orbit-core -e ./orbit-security
 ```
+
+Its reserved distribution name is `orbit-projects-security`; the Python import namespace remains
+`orbit_security`. Do not install the unrelated public `orbit-security` distribution.
 
 ```python
 from orbit import Application, ApplicationConfig
