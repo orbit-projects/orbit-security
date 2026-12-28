@@ -5,6 +5,7 @@ change before a stable release.
 
 ## Unreleased
 
+- Remove stale local test, lint, type-check, and build results from the development guide.
 - Freeze the monotonic clock in fractional `Retry-After` rounding coverage so the expected header
   does not depend on interpreter and runner speed.
 - Set pytest-asyncio's fixture loop scope explicitly to avoid relying on a changing default.

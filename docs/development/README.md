@@ -22,10 +22,9 @@ python -m build
 make clock and refill behavior deterministic in tests. Application code should omit it and use the
 monotonic clock.
 
-The current local quality matrix passes on CPython 3.11, 3.12, 3.13, and 3.14: all 24 tests, Ruff
-lint and format checks, strict mypy, and wheel/sdist builds pass on each interpreter. These
-deterministic local checks do not establish hosted CI results or behavior under multi-process,
-distributed, or production traffic.
+The tests use deterministic clocks and in-process ASGI requests; they do not establish behavior
+under multi-process, distributed, or production traffic. Check the hosted workflow for its current
+status on each supported interpreter.
 
 ## Contribution guidance
 
