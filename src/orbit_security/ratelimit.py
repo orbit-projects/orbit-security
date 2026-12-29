@@ -32,7 +32,12 @@ _MAX_KEYS = 1_000_000
 
 
 def _is_finite_number(value: int | float) -> bool:
-    return not isinstance(value, bool) and isfinite(value)
+    if isinstance(value, bool):
+        return False
+    try:
+        return isfinite(value)
+    except OverflowError:
+        return False
 
 
 @dataclass

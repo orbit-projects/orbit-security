@@ -25,6 +25,7 @@ from orbit_security import RateLimiter, RateLimitResult
         lambda: RateLimitResult(True, -1, 0),
         lambda: RateLimitResult(True, 1, float("nan")),
         lambda: RateLimitResult(True, 1, -1),
+        lambda: RateLimitResult(True, 1, 10**1_000),
     ],
 )
 def test_rate_limit_results_reject_invalid_public_values(factory) -> None:
@@ -82,6 +83,8 @@ def test_rate_limiter_bounds_keys_and_supports_reset():
         limiter.reset("bad\nkey")
     with pytest.raises(ValueError, match="finite"):
         limiter.check("user", now=True)
+    with pytest.raises(ValueError, match="finite"):
+        limiter.check("user", now=10**1_000)
 
 
 def test_rate_limiter_evicts_the_least_recently_used_key_at_capacity() -> None:
@@ -97,7 +100,7 @@ def test_rate_limiter_evicts_the_least_recently_used_key_at_capacity() -> None:
     assert limiter.key_count == 2
 
 
-@pytest.mark.parametrize("period", [0, -1, True, float("inf"), float("nan")])
+@pytest.mark.parametrize("period", [0, -1, True, float("inf"), float("nan"), 10**1_000])
 def test_rate_limiter_rejects_invalid_period(period: float) -> None:
     with pytest.raises(ValueError):
         RateLimiter(1, period)

@@ -5,6 +5,11 @@ change before a stable release.
 
 ## Unreleased
 
+### Fixed
+
+- Convert oversized integer values in rate-limit validation to the documented invalid-value
+  result instead of leaking `OverflowError` from floating-point finiteness checks.
+
 ### Documentation
 
 - Remove reserved distribution-name and workspace checkout instructions from the public README.
