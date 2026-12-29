@@ -4,15 +4,7 @@
 authentication. Its initial capability is an opt-in, bounded, in-process HTTP rate limiter for
 Orbit's ASGI application.
 
-This alpha is not published yet. From the Orbit workspace root, install the actual sibling
-checkouts for local development:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-security
-```
-
-Its reserved distribution name is `orbit-projects-security`; the Python import namespace remains
-`orbit_security`. Do not install the unrelated public `orbit-security` distribution.
+Install this package and Orbit Core from the package sources configured for your application.
 
 ```python
 from orbit import Application, ApplicationConfig
@@ -40,15 +32,17 @@ Use an upstream or separately installable distributed control when deployment-wi
 required. Authentication and authorization live in `orbit-auth`; provider integrations use the
 `orbit-auth-*` package family.
 
-This package supports Python 3.11 through 3.14. It is in alpha and is not a production certification.
+This package supports Python 3.11 through 3.14. The limiter is process-local; deployment-wide
+enforcement requires a separate shared control.
 
 ## Documentation and development
 
 Read the [architecture](docs/architecture/overview.md), [operations](docs/operations/README.md),
 [security](docs/security/overview.md), and [development](docs/development/README.md) guides.
 
+Install Orbit Core from the package source configured for development. Then use the checks below:
+
 ```bash
-python -m pip install -e ../orbit-core
 python -m pip install -e '.[dev]'
 pytest
 ruff check src tests
